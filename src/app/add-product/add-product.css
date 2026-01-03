@@ -1,0 +1,51 @@
+.form-container {
+  max-width: 400px;
+  margin: 50px auto;
+  border: 1px solid #000;
+  padding: 20px;
+  background: #f9f9f9;
+}
+
+h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  flex: 1;
+  padding: 10px;
+  cursor: pointer;
+  border: 1px solid #000;
+  font-weight: bold;
+}
+
+.save-btn {
+  background-color: #ddd;
+}
+
+.cancel-btn {
+  background-color: #fff;
+}

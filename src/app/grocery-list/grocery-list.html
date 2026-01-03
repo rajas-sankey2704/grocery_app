@@ -1,0 +1,81 @@
+<div class="main-container">
+
+  <div class="content">
+    <h2>Grocery List</h2>
+
+    <div class="grid">
+      @for (item of groceries; track item.id) {
+        <div class="card">
+
+          <div class="img-wrapper" [routerLink]="['/item', item.id]">
+            <img [src]="item.image" [alt]="item.name">
+          </div>
+
+          <div class="details">
+            <h3>{{ item.name }}</h3>
+
+            <div class="row">
+              <span class="price">Price: {{ item.price | currency:'INR' }} Rs</span>
+              <span class="qty">Qty: {{ item.quantity }}</span>
+            </div>
+
+            <div class="actions">
+              <!-- VIEW BUTTON (POPUP) -->
+              <button
+                type="button"
+                class="view-btn"
+                (click)="viewHandle(item); $event.stopPropagation()">
+                View
+              </button>
+
+              <button class="edit-btn" [routerLink]="['/edit', item.id]">
+                Edit
+              </button>
+
+              <button class="del-btn" (click)="deleteItem(item.id)">
+                Delete
+              </button>
+            </div>
+          </div>
+
+        </div>
+      }
+    </div>
+  </div>
+
+  <p-dialog
+    appendTo="body"
+    [header]="selectedItem?.name || 'Details'"
+    [(visible)]="visible"
+    [modal]="true"
+    [dismissableMask]="true"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+    [style]="{ width: '50vw' }"
+    [draggable]="false"
+    [resizable]="false"
+    (onHide)="selectedItem = null">
+
+    @if (selectedItem) {
+      <div class="popup-content" style="display:flex; gap:20px; align-items:center;">
+        <img
+          [src]="selectedItem.image"
+          [alt]="selectedItem.name"
+          style="width:150px; border-radius:8px;"
+        >
+
+        <div class="popup-info">
+          <h3>{{ selectedItem.name }}</h3>
+          <p style="font-size:1.2rem; color:green; font-weight:bold;">
+            ${{ selectedItem.price }}
+          </p>
+          <p>
+            Quantity Available:
+            <strong>{{ selectedItem.quantity }}</strong>
+          </p>
+          <button [routerLink]="['/edit' , selectedItem.id]" class="edit-btn" style="font-size:1.2rem; background-color: yellowgreen; color: white; font-weight:bold; width:200px">Edit</button>
+        </div>
+      </div>
+    }
+  </p-dialog>
+
+</div>
